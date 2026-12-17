@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>آزمایشگاه بازتاب نور و آینه‌ها — کارآگاه نوری</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Radiant Golden, Bright Yellow & Amber Theme (adapted from Sticker) */
+      --background: #fffcf0;
+      --surface-container-low: #ffffff;
+      --surface-container: #fef3c7;
+      --surface-container-high: #fde68a;
+      --surface-dark-lab: #1e160a;
+      --surface-dark-lab-panel: #2b2010;
+
+      /* Ink */
+      --on-surface: #2c1a04;
+      --on-surface-variant: #6b4410;
+      --on-dark-lab: #fef9e7;
+
+      /* Rules */
+      --outline: #b45309;
+      --outline-variant: #f3d999;
+
+      /* Accents */
+      --primary: #b45309;
+      --on-primary: #ffffff;
+      --primary-container: #fde047;
+      --on-primary-container: #2c1a04;
+      --secondary: #92400e;
+      --on-secondary: #ffffff;
+      --tertiary: #f59e0b;
+      --sun-glow: #facc15;
+      --sun-core: #fef08a;
+      --amber-bright: #d97706;
+
+      /* Pedagogical Distinction: Observation vs. Inference */
+      --obs-color: #0369a1;
+      --obs-bg: #e0f2fe;
+      --inf-color: #6d28d9;
+      --inf-bg: #ede9fe;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+      --error-bg: #fee2e2;
+      --focus: #b45309;
+
+      /* Data & Optics Colors */
+      --data-1: #d97706;
+      --data-2: #92400e;
+      --data-3: #eab308;
+      --data-4: #0284c7;
+      --data-context: #e5d3a3;
+      --sky-morning: #fef3c7;
+      --sky-noon: #fffbeb;
+      --sky-evening: #fed7aa;
+      --ground-earth: #d97706;
+      --ground-grass: #ca8a04;
+      --shadow-cast: #451a03;
+      --mirror-glass: #bae6fd;
+      --mirror-frame: #92400e;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Type Scale (Tool/Game) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.22rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape (Sticker: rounded pills & soft slabs) */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style Effects (Sticker tinted shadows & bounce) */
+      --shadow-gold: 0 6px 20px rgb(217 119 6 / 0.16);
+      --shadow-gold-deep: 0 12px 28px rgb(217 119 6 / 0.28);
+      --shadow-sun: 0 6px 22px rgb(234 179 8 / 0.24);
+      --shadow-amber: 0 6px 18px rgb(180 83 9 / 0.18);
+      --shadow-obs: 0 4px 14px rgb(3 105 161 / 0.15);
+      --shadow-inf: 0 4px 14px rgb(109 40 217 / 0.15);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Ambient Sunlit Glow Backdrop */
+    body {
+      background-image:
+        radial-gradient(circle at 85% 6%, var(--surface-container) 0%, transparent 38%),
+        radial-gradient(circle at 12% 92%, var(--surface-container) 0%, transparent 35%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      flex: 1;
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header & Progress Bar */
+    .top-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-gold);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .sun-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sun);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .brand-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .brand-subtitle {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-sun);
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+    }
+    .score-pill svg { color: var(--primary); }
+
+    /* Step Pills Stepper */
+    .stepper-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid transparent;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-amber);
+    }
+    .step-pill.is-done:not(.is-active) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      background: rgb(255 255 255 / 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+    .step-pill.is-active .step-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Page Container & Smooth Transitions */
+    .stage-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .page-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: pageEnter var(--dur-long) var(--ease-out) both;
+    }
+    .page-panel.is-visible {
+      display: flex;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-gold);
+      padding: var(--space-lg);
+    }
+    .card.card-sun { box-shadow: var(--shadow-sun); }
+    .card.card-amber { box-shadow: var(--shadow-amber); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-gold-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .section-heading em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+    }
+
+    .badge-obs {
+      background: var(--obs-bg);
+      color: var(--obs-color);
+    }
+    .badge-inf {
+      background: var(--inf-bg);
+      color: var(--inf-color);
+    }
+
+    /* Buttons (Sticker pills + bounce) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-amber);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-gold-deep);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sun);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-obs {
+      background: var(--obs-bg);
+      color: var(--obs-color);
+      box-shadow: var(--shadow-obs);
+    }
+    .btn-obs.is-selected {
+      background: var(--obs-color);
+      color: var(--on-primary);
+    }
+
+    .btn-inf {
+      background: var(--inf-bg);
+      color: var(--inf-color);
+      box-shadow: var(--shadow-inf);
+    }
+    .btn-inf.is-selected {
+      background: var(--inf-color);
+      color: var(--on-primary);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+    }
+    .chip-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-sun);
+    }
+
+    /* Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Inputs & Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-size: var(--body-size);
+      font-weight: 600;
+      width: 100%;
+    }
+    .text-input:focus {
+      background: var(--surface-container-low);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 10px;
+      cursor: pointer;
+    }
+
+    /* Interactive SVG Canvases */
+    .viz-box {
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+      box-shadow: var(--shadow-sun);
+      position: relative;
+    }
+    .viz-box.dark-room {
+      background: var(--surface-dark-lab);
+      color: var(--on-dark-lab);
+    }
+    .viz-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 260px;
+    }
+
+    /* KPI Readout Tiles */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Observation vs Inference Quiz Cards */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-gold);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-statement {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 600;
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .feedback-box.is-visible {
+      display: flex;
+      animation: pageEnter var(--dur-short) var(--ease-out) both;
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Interactive Concept Flip Cards on Page 1 */
+    .concept-card {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .concept-obs {
+      background: var(--obs-bg);
+      box-shadow: var(--shadow-obs);
+    }
+    .concept-inf {
+      background: var(--inf-bg);
+      box-shadow: var(--shadow-inf);
+    }
+
+    /* Mirror Matching Cards (Page 4) */
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .match-select {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+    }
+
+    /* Page Navigation Footer */
+    .nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-gold);
+    }
+    .page-indicator {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Persistent Credits Strip on ALL Pages */
+    .global-credits-strip {
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      box-shadow: var(--shadow-sun);
+      text-align: center;
+    }
+    .credits-divider {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* Certificate Card on Page 7 */
+    .certificate-card {
+      background: var(--surface-container-low);
+      border: 4px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-gold-deep);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .cert-seal {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sun);
+    }
+
+    /* Helper classes for inline SVG styling with CSS tokens */
+    .svg-text {
+      font-family: var(--font-body);
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .svg-text-light {
+      font-family: var(--font-body);
+      font-weight: 700;
+      fill: var(--on-dark-lab);
+    }
+    .svg-text-muted {
+      font-family: var(--font-body);
+      font-weight: 600;
+      fill: var(--on-surface-variant);
+    }
+
+    /* Interactive Mirror Tile Cursor in Page 6 */
+    .puzzle-mirror-hit {
+      cursor: pointer;
+    }
+    .puzzle-mirror-hit:hover rect {
+      fill: var(--surface-container-high);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-lg);
+      }
+      .hero-panel,
+      .lab-split,
+      .card-grid-2,
+      .card-grid-3,
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+      .metric-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-footer {
+        border-radius: var(--rounded);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Multi-Page Stepper -->
+    <header class="top-bar">
+      <div class="top-bar-row">
+        <div class="brand-group">
+          <div class="sun-emblem" aria-hidden="true">
+            <i data-lucide="sun" width="28" height="28"></i>
+          </div>
+          <div>
+            <h1 class="brand-title">آزمایشگاه بازتاب نور و آینه‌ها <em>(کارآگاه نوری)</em></h1>
+            <p class="brand-subtitle">درس هفتم علوم پایه سوم ابتدایی — کشف رازهای نور، سایه و آینه‌ها</p>
+          </div>
+        </div>
+
+        <div class="score-pill" id="global-score-pill" aria-live="polite">
+          <i data-lucide="sparkles" width="20" height="20" aria-hidden="true"></i>
+          <span>امتیاز کارآگاهی: <strong id="total-score-num">۰</strong> از <strong id="max-score-num">۱۴</strong></span>
+        </div>
+      </div>
+
+      <nav class="stepper-nav" aria-label="مراحل بازی">
+        <button type="button" class="step-pill is-active" data-step="0" onclick="goToPage(0)">
+          <span class="step-num">۱</span>
+          <span>ورود و مأموریت</span>
+        </button>
+        <button type="button" class="step-pill" data-step="1" onclick="goToPage(1)">
+          <span class="step-num">۲</span>
+          <span>راز سایه‌ها</span>
+        </button>
+        <button type="button" class="step-pill" data-step="2" onclick="goToPage(2)">
+          <span class="step-num">۳</span>
+          <span>دیدن اجسام</span>
+        </button>
+        <button type="button" class="step-pill" data-step="3" onclick="goToPage(3)">
+          <span class="step-num">۴</span>
+          <span>سه نوع آینه</span>
+        </button>
+        <button type="button" class="step-pill" data-step="4" onclick="goToPage(4)">
+          <span class="step-num">۵</span>
+          <span>مشاهده یا استنباط؟</span>
+        </button>
+        <button type="button" class="step-pill" data-step="5" onclick="goToPage(5)">
+          <span class="step-num">۶</span>
+          <span>معمای پرتو نور</span>
+        </button>
+        <button type="button" class="step-pill" data-step="6" onclick="goToPage(6)">
+          <span class="step-num">۷</span>
+          <span>کارنامه و شناسنامه</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage-container">
+
+      <!-- PAGE 1: Welcome & Observation vs Inference Primer -->
+      <section class="page-panel is-visible" id="page-0" aria-labelledby="p0-heading">
+        <div class="hero-panel">
+          <div>
+            <span class="badge">
+              <i data-lucide="search" width="16" height="16" aria-hidden="true"></i>
+              <span>شروع مأموریت علمی</span>
+            </span>
+            <h2 class="display" id="p0-heading">سلام <em>کارآگاه نوری</em>! آماده‌ی کشف رازهای نور هستی؟</h2>
+            <p class="lede">
+              در این آزمایشگاهِ پرنور، می‌خواهیم مثل دانشمندان واقعی آزمایش کنیم، تغییر سایه‌ها در طول روز را ببینیم، بفهمیم چشم ما چطور کتاب و اسباب‌بازی را می‌بیند و با سه آینه‌ی شگفت‌انگیز (تخت، برآمده و فرورفته) بازی کنیم.
+            </p>
+            <div class="field-group" style="max-width: 340px; margin-bottom: var(--space-md);">
+              <label class="field-label" for="detective-name-input">نام کارآگاه (برای ثبت در کارنامه پایانی):</label>
+              <input type="text" id="detective-name-input" class="text-input" placeholder="مثلاً: سارا، امیرعلی..." oninput="saveDetectiveName(this.value)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="goToPage(1)">
+              <span>شروع اولین آزمایش</span>
+              <i data-lucide="arrow-left" width="20" height="20" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="viz-box" style="padding: var(--space-md); text-align: center;">
+            <svg viewBox="0 0 360 280" class="viz-svg" aria-hidden="true" dir="ltr">
+              <!-- Radiant Sun Background -->
+              <circle cx="180" cy="115" r="76" fill="var(--sun-core)" opacity="0.7" />
+              <circle cx="180" cy="115" r="52" fill="var(--sun-glow)" />
+              <circle cx="180" cy="115" r="36" fill="var(--tertiary)" />
+              <!-- Sun Rays -->
+              <g stroke="var(--amber-bright)" stroke-width="5" stroke-linecap="round">
+                <line x1="180" y1="22" x2="180" y2="45" />
+                <line x1="180" y1="185" x2="180" y2="208" />
+                <line x1="87" y1="115" x2="110" y2="115" />
+                <line x1="250" y1="115" x2="273" y2="115" />
+                <line x1="114" y1="49" x2="131" y2="66" />
+                <line x1="229" y1="164" x2="246" y2="181" />
+                <line x1="246" y1="49" x2="229" y2="66" />
+                <line x1="131" y1="164" x2="114" y2="181" />
+              </g>
+              <!-- Mirror & Reflected Beam -->
+              <line x1="70" y1="230" x2="170" y2="230" stroke="var(--mirror-frame)" stroke-width="10" stroke-linecap="round" />
+              <line x1="75" y1="225" x2="165" y2="225" stroke="var(--mirror-glass)" stroke-width="5" stroke-linecap="round" />
+              <path d="M 180 155 L 120 223 L 285 160" fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+              <circle cx="288" cy="158" r="14" fill="var(--data-4)" />
+              <circle cx="288" cy="158" r="6" fill="var(--surface-container-low)" />
+              <text x="180" y="264" text-anchor="middle" class="svg-text" font-size="15">نور، سایه و بازتاب در انتظار توست!</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="concept-card concept-obs">
+            <span class="badge badge-obs">
+              <i data-lucide="eye" width="16" height="16" aria-hidden="true"></i>
+              <span>ابزار اول کارآگاه: مشاهده</span>
+            </span>
+            <h3 class="subhead">مشاهده یعنی چه؟</h3>
+            <p style="margin: 0;">
+              هر چیزی که همین الان با <strong>چشم و حواس پنج‌گانه</strong> دقیق می‌بینیم یا اندازه می‌گیریم، یک «مشاهده» است.
+              <br><strong>مثال:</strong> «سایه‌ی تیرک پرچم در ساعت ۷ صبح، بلند و کشیده است.»
+            </p>
+          </div>
+
+          <div class="concept-card concept-inf">
+            <span class="badge badge-inf">
+              <i data-lucide="lightbulb" width="16" height="16" aria-hidden="true"></i>
+              <span>ابزار دوم کارآگاه: استنباط</span>
+            </span>
+            <h3 class="subhead">استنباط یعنی چه؟</h3>
+            <p style="margin: 0;">
+              وقتی درباره ی مشاهداتمان <strong>فکر می‌کنیم و دلیل علمی</strong> آن را حدس می‌زنیم، «استنباط» کرده‌ایم.
+              <br><strong>مثال:</strong> «چون خورشید صبح پایین‌تر است و نور مایل می‌تابد، سایه بلند می‌شود.»
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: Lab 1 — Shadow Formation & Sun Movement -->
+      <section class="page-panel" id="page-1" aria-labelledby="p1-heading">
+        <div class="card">
+          <span class="badge">
+            <i data-lucide="sun-medium" width="16" height="16" aria-hidden="true"></i>
+            <span>آزمایشگاه اول</span>
+          </span>
+          <h2 class="section-heading" id="p1-heading">راز <em>سایه‌ها</em> در طول روز</h2>
+          <p class="lede">
+            ساعت روز را تغییر بده و ببین خورشید در آسمان چطور حرکت می‌کند و سایه‌ی درخت مدرسه چطور تغییر می‌کند. جنس جسم را هم امتحان کن!
+          </p>
+
+          <div class="lab-split">
+            <!-- SVG Shadow Lab -->
+            <div class="viz-box">
+              <svg id="shadow-svg" viewBox="0 0 600 320" class="viz-svg" dir="ltr" aria-label="شبیه‌ساز حرکت خورشید و تغییر طول سایه">
+                <!-- Sky Background -->
+                <rect id="sky-bg" x="0" y="0" width="600" height="245" fill="var(--sky-noon)" />
+                <!-- Sun Path Arc -->
+                <path d="M 60 225 Q 300 15 540 225" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 6" />
+                <!-- Compass Labels (East on Right, West on Left in visual sky) -->
+                <text x="555" y="236" text-anchor="end" class="svg-text-muted" font-size="13">شرق (طلوع)</text>
+                <text x="45" y="236" text-anchor="start" class="svg-text-muted" font-size="13">غرب (غروب)</text>
+
+                <!-- Ground -->
+                <rect x="0" y="245" width="600" height="75" fill="var(--surface-container-high)" />
+                <line x1="0" y1="245" x2="600" y2="245" stroke="var(--ground-earth)" stroke-width="3" />
+
+                <!-- Light Rays from Sun to Object -->
+                <line id="shadow-ray-top" x1="300" y1="55" x2="300" y2="245" stroke="var(--sun-glow)" stroke-width="3" stroke-dasharray="7 5" opacity="0.85" />
+                <line id="shadow-ray-mid" x1="300" y1="55" x2="300" y2="170" stroke="var(--sun-glow)" stroke-width="2" stroke-dasharray="5 5" opacity="0.6" />
+
+                <!-- Dynamic Cast Shadow on Ground -->
+                <polygon id="cast-shadow-poly" points="292,245 308,245 312,265 288,265" fill="var(--shadow-cast)" opacity="0.55" />
+
+                <!-- Sun Graphic -->
+                <g id="sun-group" transform="translate(300, 55)">
+                  <circle r="30" fill="var(--sun-core)" opacity="0.7" />
+                  <circle r="20" fill="var(--sun-glow)" />
+                  <circle r="13" fill="var(--tertiary)" />
+                </g>
+
+                <!-- Center Object (Tree / Pole / Glass) -->
+                <g id="shadow-object-opaque">
+                  <rect x="292" y="185" width="16" height="60" rx="4" fill="var(--secondary)" />
+                  <circle cx="300" cy="158" r="34" fill="var(--positive)" />
+                  <circle cx="284" cy="168" r="22" fill="var(--positive)" />
+                  <circle cx="316" cy="168" r="22" fill="var(--positive)" />
+                </g>
+                <g id="shadow-object-translucent" style="display: none;">
+                  <rect x="278" y="145" width="44" height="100" rx="6" fill="var(--surface-container-low)" opacity="0.7" stroke="var(--outline)" stroke-width="3" />
+                  <text x="300" y="198" text-anchor="middle" class="svg-text" font-size="12">مات</text>
+                </g>
+                <g id="shadow-object-transparent" style="display: none;">
+                  <rect x="278" y="145" width="44" height="100" rx="6" fill="var(--mirror-glass)" opacity="0.35" stroke="var(--data-4)" stroke-width="3" />
+                  <text x="300" y="198" text-anchor="middle" class="svg-text" font-size="12">شفاف</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Controls & Live Readouts -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="sun-time-slider">زمان روز را تنظیم کن (۷ صبح تا ۵ عصر):</label>
+                <input type="range" id="sun-time-slider" class="range-slider" min="7" max="17" step="0.5" value="12" oninput="updateShadowLab(this.value)">
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+                <button type="button" class="chip-btn" data-suntime="7.5" onclick="setSunTime(7.5)">۷:۳۰ صبح</button>
+                <button type="button" class="chip-btn" data-suntime="9.5" onclick="setSunTime(9.5)">۹:۳۰ صبح</button>
+                <button type="button" class="chip-btn is-active" data-suntime="12" onclick="setSunTime(12)">۱۲:۰۰ ظهر</button>
+                <button type="button" class="chip-btn" data-suntime="15" onclick="setSunTime(15)">۱۵:۰۰ عصر</button>
+                <button type="button" class="chip-btn" data-suntime="16.5" onclick="setSunTime(16.5)">۱۶:۳۰ عصر</button>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">جنس جسم جلوی نور خورشید:</span>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+                  <button type="button" class="chip-btn is-active" id="mat-opaque" onclick="setShadowMaterial('opaque')">جسم کدر (درخت)</button>
+                  <button type="button" class="chip-btn" id="mat-translucent" onclick="setShadowMaterial('translucent')">نیمه‌شفاف (شیشه مات)</button>
+                  <button type="button" class="chip-btn" id="mat-transparent" onclick="setShadowMaterial('transparent')">شفاف (شیشه صاف)</button>
+                </div>
+              </div>
+
+              <div class="metric-row">
+                <div class="metric-tile">
+                  <span class="metric-label">ساعت</span>
+                  <span class="metric-value" id="readout-time">۱۲:۰۰</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">طول سایه</span>
+                  <span class="metric-value" id="readout-length">خیلی کوتاه</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">جهت سایه</span>
+                  <span class="metric-value" id="readout-dir">زیر درخت</span>
+                </div>
+              </div>
+
+              <p id="shadow-hint" style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 600;">
+                نکته کارآگاهی: سایه همیشه در جهت مخالف خورشید و پشت اجسام کدر تشکیل می‌شود.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 1 Detective Check -->
+        <div class="card-grid-2">
+          <div class="quiz-item" id="quiz-shadow-1">
+            <span class="badge">چالش آزمایشگاه ۱ — پرسش الف</span>
+            <p class="quiz-statement">«در ساعت ۱۲ ظهر، سایه‌ی درخت از ساعت ۸ صبح کوتاه‌تر است.»</p>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-obs" onclick="answerLabQuiz('shadow1', 'obs', this)">
+                <i data-lucide="eye" width="18" height="18" aria-hidden="true"></i>
+                <span>مشاهده است</span>
+              </button>
+              <button type="button" class="btn btn-inf" onclick="answerLabQuiz('shadow1', 'inf', this)">
+                <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+                <span>استنباط است</span>
+              </button>
+            </div>
+            <div class="feedback-box" id="fb-shadow1" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-item" id="quiz-shadow-2">
+            <span class="badge">چالش آزمایشگاه ۱ — پرسش ب</span>
+            <p class="quiz-statement">«چون خورشید ظهر بالاتر از درخت قرار می‌گیرد، نور عمودی‌تر می‌تابد و سایه کوتاه می‌شود.»</p>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-obs" onclick="answerLabQuiz('shadow2', 'obs', this)">
+                <i data-lucide="eye" width="18" height="18" aria-hidden="true"></i>
+                <span>مشاهده است</span>
+              </button>
+              <button type="button" class="btn btn-inf" onclick="answerLabQuiz('shadow2', 'inf', this)">
+                <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+                <span>استنباط است</span>
+              </button>
+            </div>
+            <div class="feedback-box" id="fb-shadow2" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Lab 2 — How We See Objects -->
+      <section class="page-panel" id="page-2" aria-labelledby="p2-heading">
+        <div class="card">
+          <span class="badge">
+            <i data-lucide="flashlight" width="16" height="16" aria-hidden="true"></i>
+            <span>آزمایشگاه دوم</span>
+          </span>
+          <h2 class="section-heading" id="p2-heading">ما <em>چگونه</em> اجسام را می‌بینیم؟</h2>
+          <p class="lede">
+            وارد اتاق تاریک شو! چراغ‌قوه را روشن و خاموش کن یا یک مقوای کدر سر راه پرتوهای نور بگذار تا بفهمی چشم ما چطور کتاب طلایی را می‌بیند.
+          </p>
+
+          <div class="lab-split">
+            <div class="viz-box dark-room">
+              <svg id="vision-svg" viewBox="0 0 600 310" class="viz-svg" dir="ltr" aria-label="شبیه‌ساز چگونگی دیدن اجسام در اتاق تاریک">
+                <rect x="0" y="0" width="600" height="310" fill="var(--surface-dark-lab)" />
+
+                <!-- Ambient glow when light is on -->
+                <ellipse id="room-ambient" cx="310" cy="215" rx="220" ry="90" fill="var(--tertiary)" opacity="0.16" />
+
+                <!-- Table -->
+                <rect x="170" y="235" width="260" height="18" rx="6" fill="var(--secondary)" />
+                <rect x="200" y="253" width="16" height="57" fill="var(--secondary)" />
+                <rect x="384" y="253" width="16" height="57" fill="var(--secondary)" />
+
+                <!-- Book Object on Table -->
+                <g id="target-book">
+                  <rect x="265" y="195" width="70" height="40" rx="6" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="3" />
+                  <line x1="300" y1="195" x2="300" y2="235" stroke="var(--primary)" stroke-width="2" />
+                  <text x="300" y="220" text-anchor="middle" class="svg-text" font-size="12">کتاب</text>
+                </g>
+
+                <!-- Flashlight (Left) -->
+                <g transform="translate(55, 70)">
+                  <rect x="0" y="15" width="58" height="24" rx="6" fill="var(--amber-bright)" />
+                  <polygon points="58,10 78,4 78,50 58,44" fill="var(--sun-glow)" />
+                  <text x="35" y="65" text-anchor="middle" class="svg-text-light" font-size="13">چشمه نور</text>
+                </g>
+
+                <!-- Detective Eye (Right) -->
+                <g id="detective-eye-group" transform="translate(495, 95)">
+                  <ellipse cx="0" cy="0" rx="34" ry="20" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="3" />
+                  <circle id="eye-pupil" cx="-6" cy="0" r="11" fill="var(--on-surface)" />
+                  <circle cx="-9" cy="-4" r="3" fill="var(--surface-container-low)" />
+                  <path id="eye-eyelid" d="M -34 0 Q 0 -20 34 0" fill="var(--surface-dark-lab-panel)" style="display: none;" />
+                  <text x="0" y="42" text-anchor="middle" class="svg-text-light" font-size="13">چشم بیننده</text>
+                </g>
+
+                <!-- Incident Beam (Flashlight -> Book) -->
+                <line id="vision-beam-in" x1="133" y1="97" x2="290" y2="196" stroke="var(--sun-glow)" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round" />
+                <!-- Reflected Beam (Book -> Eye) -->
+                <line id="vision-beam-out" x1="310" y1="196" x2="462" y2="100" stroke="var(--primary-container)" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round" />
+
+                <!-- Opaque Blocker (Optional) -->
+                <g id="vision-blocker" style="display: none;">
+                  <rect x="372" y="110" width="18" height="115" rx="5" fill="var(--error)" stroke="var(--on-error)" stroke-width="2" />
+                  <text x="381" y="100" text-anchor="middle" class="svg-text-light" font-size="12">مانع کدر</text>
+                </g>
+
+                <!-- Status Banner inside Room -->
+                <rect x="160" y="14" width="280" height="36" rx="18" fill="var(--surface-dark-lab-panel)" stroke="var(--tertiary)" stroke-width="2" />
+                <text id="vision-status-text" x="300" y="37" text-anchor="middle" class="svg-text-light" font-size="14">چشم کتاب را می‌بیند!</text>
+              </svg>
+            </div>
+
+            <!-- Dark-Room Controls -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="field-group">
+                <span class="field-label">۱. وضعیت چراغ‌قوه (چشمه نور):</span>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                  <button type="button" class="chip-btn is-active" id="btn-torch-on" onclick="setVisionState('torch', true)">چراغ‌قوه روشن</button>
+                  <button type="button" class="chip-btn" id="btn-torch-off" onclick="setVisionState('torch', false)">چراغ‌قوه خاموش</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">۲. مانع کدر بین کتاب و چشم:</span>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                  <button type="button" class="chip-btn is-active" id="btn-block-off" onclick="setVisionState('blocker', false)">مسیر باز است</button>
+                  <button type="button" class="chip-btn" id="btn-block-on" onclick="setVisionState('blocker', true)">گذاشتن مقوای کدر</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">۳. وضعیت چشم:</span>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                  <button type="button" class="chip-btn is-active" id="btn-eye-open" onclick="setVisionState('eyeOpen', true)">چشم باز است</button>
+                  <button type="button" class="chip-btn" id="btn-eye-closed" onclick="setVisionState('eyeOpen', false)">چشم بسته است</button>
+                </div>
+              </div>
+
+              <div class="card" style="background: var(--surface-container); box-shadow: none; padding: var(--space-md);">
+                <p id="vision-explanation" style="margin: 0; font-weight: 700; color: var(--on-surface);">
+                  نور از چراغ‌قوه به کتاب می‌تابد و بعد از روی کتاب به چشم ما بازتاب می‌شود؛ به همین خاطر کتاب را می‌بینیم!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="quiz-item">
+            <span class="badge">چالش آزمایشگاه ۲ — پرسش الف</span>
+            <p class="quiz-statement">«وقتی مقوای کدر را بین کتاب و چشم قرار می‌دهیم، کتاب دیگر دیده نمی‌شود.»</p>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-obs" onclick="answerLabQuiz('vision1', 'obs', this)">
+                <i data-lucide="eye" width="18" height="18" aria-hidden="true"></i>
+                <span>مشاهده است</span>
+              </button>
+              <button type="button" class="btn btn-inf" onclick="answerLabQuiz('vision1', 'inf', this)">
+                <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+                <span>استنباط است</span>
+              </button>
+            </div>
+            <div class="feedback-box" id="fb-vision1" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-item">
+            <span class="badge">چالش آزمایشگاه ۲ — پرسش ب</span>
+            <p class="quiz-statement">«چشم ما وقتی جسمی را می‌بیند که نور بازتابیده از آن جسم به چشم ما برسد.»</p>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-obs" onclick="answerLabQuiz('vision2', 'obs', this)">
+                <i data-lucide="eye" width="18" height="18" aria-hidden="true"></i>
+                <span>مشاهده است</span>
+              </button>
+              <button type="button" class="btn btn-inf" onclick="answerLabQuiz('vision2', 'inf', this)">
+                <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+                <span>استنباط است</span>
+              </button>
+            </div>
+            <div class="feedback-box" id="fb-vision2" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: Lab 3 — Flat, Convex & Concave Mirrors -->
+      <section class="page-panel" id="page-3" aria-labelledby="p3-heading">
+        <div class="card">
+          <span class="badge">
+            <i data-lucide="scan-eye" width="16" height="16" aria-hidden="true"></i>
+            <span>آزمایشگاه سوم</span>
+          </span>
+          <h2 class="section-heading" id="p3-heading">سه نوع <em>آینه</em> و بازتاب نور</h2>
+          <p class="lede">
+            روی آینه‌های تخت، برآمده (کوژ) و فرورفته (کاو) کلیک کن تا ببینی پرتوهای نور چطور برمی‌گردند و اندازه‌ی تصویر چطور تغییر می‌کند!
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <button type="button" class="chip-btn is-active" id="mirror-tab-flat" onclick="selectMirrorType('flat')">۱. آینه تخت (صاف)</button>
+            <button type="button" class="chip-btn" id="mirror-tab-convex" onclick="selectMirrorType('convex')">۲. آینه برآمده (کوژ)</button>
+            <button type="button" class="chip-btn" id="mirror-tab-concave" onclick="selectMirrorType('concave')">۳. آینه فرورفته (کاو)</button>
+          </div>
+
+          <div class="lab-split">
+            <div class="viz-box">
+              <svg id="mirror-svg" viewBox="0 0 600 290" class="viz-svg" dir="ltr" aria-label="شبیه‌ساز بازتاب نور در آینه‌های تخت، برآمده و فرورفته">
+                <rect x="0" y="0" width="600" height="290" fill="var(--surface-container)" />
+                <!-- Optical Axis -->
+                <line x1="30" y1="145" x2="570" y2="145" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 4" />
+
+                <!-- Incident Parallel Rays (Sun / Flashlight rays) -->
+                <g stroke="var(--amber-bright)" stroke-width="3.5" stroke-linecap="round">
+                  <line x1="60" y1="85" x2="365" y2="85" />
+                  <line x1="60" y1="145" x2="365" y2="145" />
+                  <line x1="60" y1="205" x2="365" y2="205" />
+                </g>
+
+                <!-- Dynamic Reflected Rays -->
+                <g id="mirror-reflected-rays" stroke="var(--data-4)" stroke-width="3.5" stroke-dasharray="8 5" stroke-linecap="round">
+                  <line x1="365" y1="85" x2="90" y2="85" />
+                  <line x1="365" y1="145" x2="90" y2="145" />
+                  <line x1="365" y1="205" x2="90" y2="205" />
+                </g>
+
+                <!-- Mirror Shape -->
+                <path id="mirror-glass-path" d="M 365 55 L 365 235" fill="none" stroke="var(--mirror-glass)" stroke-width="14" stroke-linecap="round" />
+                <path id="mirror-back-path" d="M 374 55 L 374 235" fill="none" stroke="var(--mirror-frame)" stroke-width="7" stroke-linecap="round" />
+
+                <!-- Object & Reflected Image Preview -->
+                <g transform="translate(110, 145)">
+                  <circle cx="0" cy="-42" r="14" fill="var(--primary)" />
+                  <rect x="-10" y="-26" width="20" height="26" rx="5" fill="var(--primary)" />
+                  <text x="0" y="22" text-anchor="middle" class="svg-text" font-size="13">جسم واقعی</text>
+                </g>
+
+                <g id="mirror-image-preview" transform="translate(490, 145) scale(1)">
+                  <circle cx="0" cy="-42" r="14" fill="var(--data-4)" opacity="0.7" />
+                  <rect x="-10" y="-26" width="20" height="26" rx="5" fill="var(--data-4)" opacity="0.7" />
+                  <text x="0" y="22" text-anchor="middle" class="svg-text" font-size="13">تصویر</text>
+                </g>
+              </svg>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="card" style="background: var(--surface-container); box-shadow: none; padding: var(--space-md);">
+                <h3 class="subhead" id="mirror-info-title">آینه تخت (صاف)</h3>
+                <p id="mirror-info-desc" style="margin: 0 0 var(--space-sm);">
+                  پرتوهای نور پس از برخورد به آینه‌ی صاف، به صورت منظم برمی‌گردند. تصویر در این آینه دقیقاً <strong>هم‌اندازه جسم</strong> است، ولی چپ و راست آن برعکس دیده می‌شود!
+                </p>
+                <div class="badge" id="mirror-info-use" style="margin-bottom: 0;">کاربرد: آینه اتاق، دستشویی و آینه جلو راننده</div>
+              </div>
+
+              <div class="metric-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                <div class="metric-tile">
+                  <span class="metric-label">اندازه تصویر (وقتی نزدیک است)</span>
+                  <span class="metric-value" id="mirror-size-val">هم‌اندازه</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">میدان دید (فضایی که می‌بینیم)</span>
+                  <span class="metric-value" id="mirror-fov-val">معمولی</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mirror Application Matching Challenge -->
+        <div class="card">
+          <span class="badge">چالش آزمایشگاه ۳ — انتخاب آینه مناسب</span>
+          <h3 class="subhead">هر وسیله به کدام آینه نیاز دارد؟ انتخاب کن:</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div class="match-row">
+              <label for="match-m1" style="font-weight: 700;">۱. آینه دندان‌پزشک برای دیدن دقیق و بزرگ‌ترِ دندان‌ها:</label>
+              <select id="match-m1" class="match-select" onchange="checkMirrorMatch(1, this.value)">
+                <option value="">انتخاب کن...</option>
+                <option value="flat">آینه تخت</option>
+                <option value="convex">آینه برآمده (کوژ)</option>
+                <option value="concave">آینه فرورفته (کاو)</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <label for="match-m2" style="font-weight: 700;">۲. آینه سر پیچ خیابان‌ها و آینه بغل خودرو برای دیدن فضای وسیع‌تر:</label>
+              <select id="match-m2" class="match-select" onchange="checkMirrorMatch(2, this.value)">
+                <option value="">انتخاب کن...</option>
+                <option value="flat">آینه تخت</option>
+                <option value="convex">آینه برآمده (کوژ)</option>
+                <option value="concave">آینه فرورفته (کاو)</option>
+              </select>
+            </div>
+            <div class="match-row">
+              <label for="match-m3" style="font-weight: 700;">۳. آینه داخل خانه که تصویر هم‌اندازه‌ی ما را نشان می‌دهد:</label>
+              <select id="match-m3" class="match-select" onchange="checkMirrorMatch(3, this.value)">
+                <option value="">انتخاب کن...</option>
+                <option value="flat">آینه تخت</option>
+                <option value="convex">آینه برآمده (کوژ)</option>
+                <option value="concave">آینه فرورفته (کاو)</option>
+              </select>
+            </div>
+          </div>
+          <div class="feedback-box" id="fb-mirror-match" style="margin-top: var(--space-md);" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: Observation vs Inference Detective Challenge -->
+      <section class="page-panel" id="page-4" aria-labelledby="p4-heading">
+        <div class="card">
+          <span class="badge">
+            <i data-lucide="award" width="16" height="16" aria-hidden="true"></i>
+            <span>مأموریت بزرگ کارآگاه نوری</span>
+          </span>
+          <h2 class="section-heading" id="p4-heading">چالش <em>مشاهده</em> یا <em>استنباط</em>؟</h2>
+          <p class="lede">
+            این ۶ گزارش علمی را با دقت بخوان. برای هر جمله تصمیم بگیر: آیا گزارشگر آن را مستقیم با چشم دیده (<strong>مشاهده</strong>)، یا دلیل علمی آن را نتیجه گرفته (<strong>استنباط</strong>)؟
+          </p>
+        </div>
+
+        <div id="detective-cases-container" class="card-grid-2">
+          <!-- Populated dynamically by JS for clean data management -->
+        </div>
+      </section>
+
+      <!-- PAGE 6: Light Ray Puzzle Game -->
+      <section class="page-panel" id="page-5" aria-labelledby="p5-heading">
+        <div class="card">
+          <span class="badge">
+            <i data-lucide="zap" width="16" height="16" aria-hidden="true"></i>
+            <span>بازی پایانی — آزمایشگاه پرتو نور</span>
+          </span>
+          <h2 class="section-heading" id="p5-heading">پرتو نور را با <em>آینه‌های تخت</em> به الماس برسان!</h2>
+          <p class="lede">
+            روی هر آینه‌ی تخت کلیک کن تا زاویه‌اش بچرخد و پرتو نور طلایی را از میان موانع به الماس درخشان هدایت کن. هر مرحله را کامل کنی امتیاز می‌گیری!
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="chip-btn is-active" id="puz-lvl-0" onclick="loadPuzzleLevel(0)">مرحله ۱ (یک آینه)</button>
+              <button type="button" class="chip-btn" id="puz-lvl-1" onclick="loadPuzzleLevel(1)">مرحله ۲ (دو آینه)</button>
+              <button type="button" class="chip-btn" id="puz-lvl-2" onclick="loadPuzzleLevel(2)">مرحله ۳ (سه آینه)</button>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="resetCurrentPuzzle()">
+              <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+              <span>چیدمان دوباره</span>
+            </button>
+          </div>
+
+          <div class="viz-box dark-room">
+            <svg id="puzzle-svg" viewBox="0 0 600 440" class="viz-svg" dir="ltr" aria-label="بازی هدایت پرتو نور با آینه‌ها">
+              <!-- Grid background generated in JS -->
+            </svg>
+          </div>
+
+          <div class="feedback-box" id="fb-puzzle" style="margin-top: var(--space-md);" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: Certificate & Official Credits (شناسنامه اثر) -->
+      <section class="page-panel" id="page-6" aria-labelledby="p6-heading">
+        <div class="certificate-card">
+          <div class="cert-seal" aria-hidden="true">
+            <i data-lucide="trophy" width="38" height="38"></i>
+          </div>
+          <span class="badge">کارنامه رسمی آزمایشگاه نور</span>
+          <h2 class="section-heading" id="p6-heading">آفرین <em id="cert-student-name">کارآگاه نوری</em>!</h2>
+          <p class="lede" style="margin: 0 auto;">
+            تو تمام بخش‌های آزمایشگاه نور، سایه و آینه‌ها را بررسی کردی و مهارت تفکیک مشاهده از استنباط را تمرین نمودی.
+          </p>
+
+          <div class="metric-row" style="width: 100%; max-width: 640px;">
+            <div class="metric-tile">
+              <span class="metric-label">امتیاز نهایی</span>
+              <span class="metric-value" id="cert-score-val">۰ از ۱۴</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">درجه کارآگاهی</span>
+              <span class="metric-value" id="cert-rank-val">کاوشگر نوری</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">معماهای پرتو نور</span>
+              <span class="metric-value" id="cert-puzzles-val">۰ از ۳ مرحله</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: center; margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="downloadReportCard()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              <span>ذخیره کارنامه</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-game-btn" onclick="handleResetGame(this)">
+              <i data-lucide="refresh-cw" width="18" height="18" aria-hidden="true"></i>
+              <span>شروع دوباره از ابتدا</span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-report" aria-live="polite"></div>
+        </div>
+
+        <!-- Dedicated Official Credits Section (شناسنامه اثر) -->
+        <div class="card card-amber">
+          <span class="badge">
+            <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+            <span>شناسنامه اثر</span>
+          </span>
+          <h3 class="section-heading">مشخصات و شناسنامه بازی آموزشی</h3>
+          <div class="card-grid-2" style="margin-top: var(--space-md);">
+            <div class="metric-tile">
+              <span class="metric-label">عنوان بازی آموزشی</span>
+              <span class="metric-value">آزمایشگاه بازتاب نور و آینه‌ها (کارآگاه نوری)</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">مقطع و درس</span>
+              <span class="metric-value">علوم تجربی پایه سوم ابتدایی — درس هفتم</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">طراح محتوا</span>
+              <span class="metric-value">یاسمن معدنی‌پور</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">واحد و نهاد متولی</span>
+              <span class="metric-value">اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا</span>
+            </div>
+          </div>
+          <p style="margin: var(--space-md) 0 0; color: var(--on-surface-variant); font-size: var(--label-size); font-weight: 600;">
+            اهداف پداگوژیک: کاوش پدیده‌های واقعی تشکیل سایه در طول روز، سازوکار دیدن اجسام با بازتاب نور، شناخت آینه‌های تخت، برآمده و فرورفته و تقویت تفکر علمی از طریق تفکیک «مشاهده» (داده‌های حسی مستقیم) از «استنباط» (دلیل منطقی پدیده).
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Step Navigation Footer (Back / Continue) -->
+    <nav class="nav-footer" aria-label="دکمه‌های جابه‌جایی بین صفحات">
+      <button type="button" class="btn btn-secondary" id="btn-prev-page" onclick="prevPage()" disabled>
+        <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+        <span>بازگشت به مرحله قبل</span>
+      </button>
+
+      <span class="page-indicator" id="page-indicator-text">صفحه ۱ از ۷</span>
+
+      <button type="button" class="btn btn-primary" id="btn-next-page" onclick="nextPage()">
+        <span>ادامه به مرحله بعد</span>
+        <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+      </button>
+    </nav>
+
+    <!-- Persistent Credits Ribbon Visible on ALL Pages -->
+    <footer class="global-credits-strip" aria-label="شناسنامه اثر">
+      <span><strong>طراح محتوا:</strong> یاسمن معدنی‌پور</span>
+      <span class="credits-divider" aria-hidden="true">|</span>
+      <span>اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TOTAL_PAGES = 7;
+    const MAX_SCORE = 14;
+
+    const PERSIAN_DIGITS = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+    function toFa(num) {
+      return String(num).replace(/[0-9]/g, function(d) { return PERSIAN_DIGITS[Number(d)]; });
+    }
+
+    const DETECTIVE_CASES = [
+      {
+        id: `case1`,
+        text: `وقتی در آینه‌ی بغل خودرو نگاه می‌کنیم، خودروهای پشت سر کوچک‌تر دیده می‌شوند.`,
+        answer: `obs`,
+        reason: `این یک مشاهده است؛ چون همین موضوع را مستقیم با چشم‌هایمان می‌بینیم.`
+      },
+      {
+        id: `case2`,
+        text: `سطح برآمده‌ی آینه‌ی بغل باعث می‌شود نور از فضای گسترده‌تری به چشم برسد و تصویر کوچک‌تر شود.`,
+        answer: `inf`,
+        reason: `این یک استنباط است؛ چون دلیل علمیِ کوچک شدن تصویر در آینه برآمده را توضیح می‌دهد.`
+      },
+      {
+        id: `case3`,
+        text: `نوشته‌ی جلوی آمبولانس را وقتی در آینه‌ی تخت می‌بینیم، درست و خوانا است.`,
+        answer: `obs`,
+        reason: `این یک مشاهده است؛ چون خوانا بودن نوشته در آینه را مستقیم با چشم می‌بینیم.`
+      },
+      {
+        id: `case4`,
+        text: `آینه‌ی تخت جهت چپ و راست تصویر را برعکس می‌کند، پس نوشته‌ی آمبولانس را وارونه می‌نویسند تا در آینه درست خوانده شود.`,
+        answer: `inf`,
+        reason: `این یک استنباط است؛ چون علتِ وارونه نوشتن کلمه روی آمبولانس را استنتاج می‌کند.`
+      },
+      {
+        id: `case5`,
+        text: `پشت یک مقوای ضخیم روی دیوار سایه‌ی تیره تشکیل می‌شود، اما پشت شیشه‌ی شفاف سایه‌ای نیست.`,
+        answer: `obs`,
+        reason: `این یک مشاهده است؛ چون تشکیل سایه یا نبود آن را با چشم روی دیوار می‌بینیم.`
+      },
+      {
+        id: `case6`,
+        text: `چون مقوا نور را از خود عبور نمی‌دهد جسم کدر است و سایه می‌سازد، ولی شیشه نور را عبور می‌دهد.`,
+        answer: `inf`,
+        reason: `این یک استنباط است؛ چون علت تشکیل سایه در جسم کدر را با تفکر علمی بیان می‌کند.`
+      }
+    ];
+
+    const MIRROR_DATA = {
+      flat: {
+        title: `آینه تخت (صاف)`,
+        desc: `پرتوهای نور پس از برخورد به آینه‌ی صاف، به صورت منظم برمی‌گردند. تصویر در این آینه دقیقاً هم‌اندازه جسم است، ولی چپ و راست آن برعکس دیده می‌شود!`,
+        use: `کاربرد: آینه اتاق، دستشویی و آینه داخل خودرو`,
+        size: `هم‌اندازه`,
+        fov: `معمولی`,
+        glassPath: `M 365 55 L 365 235`,
+        backPath: `M 374 55 L 374 235`,
+        rays: [
+          [365, 85, 80, 85],
+          [365, 145, 80, 145],
+          [365, 205, 80, 205]
+        ],
+        previewTransform: `translate(490, 145) scale(1)`
+      },
+      convex: {
+        title: `آینه برآمده (کوژ)`,
+        desc: `سطح آینه به سمت بیرون برآمده است و پرتوهای نور را از هم دور (پراکنده) می‌کند. برای همین تصویر را کوچک‌تر نشان می‌دهد اما فضای بسیار وسیع‌تری را پوشش می‌دهد!`,
+        use: `کاربرد: آینه بغل خودرو، سر پیچ خیابان‌ها و فروشگاه‌ها`,
+        size: `کوچک‌تر از جسم`,
+        fov: `بسیار وسیع`,
+        glassPath: `M 372 55 Q 345 145 372 235`,
+        backPath: `M 381 55 Q 354 145 381 235`,
+        rays: [
+          [362, 85, 80, 35],
+          [358, 145, 80, 145],
+          [362, 205, 80, 255]
+        ],
+        previewTransform: `translate(490, 145) scale(0.68)`
+      },
+      concave: {
+        title: `آینه فرورفته (کاو)`,
+        desc: `سطح آینه به سمت داخل فرورفته است و پرتوهای موازی نور را در یک نقطه جمع می‌کند. وقتی جسم نزدیک آینه باشد، تصویر آن بزرگ‌تر دیده می‌شود!`,
+        use: `کاربرد: آینه دندان‌پزشکی، کاسه چراغ‌قوه و کوره آفتابی`,
+        size: `بزرگ‌تر (در فاصله نزدیک)`,
+        fov: `محدود و دقیق`,
+        glassPath: `M 355 55 Q 382 145 355 235`,
+        backPath: `M 364 55 Q 391 145 364 235`,
+        rays: [
+          [365, 85, 120, 200],
+          [369, 145, 80, 145],
+          [365, 205, 120, 90]
+        ],
+        previewTransform: `translate(490, 145) scale(1.32)`
+      }
+    };
+
+    const PUZZLE_LEVELS = [
+      {
+        title: `مرحله ۱: بازتاب ساده`,
+        source: { c: 0, r: 1, dx: 1, dy: 0 },
+        target: { c: 3, r: 3 },
+        obstacles: [{ c: 4, r: 1 }, { c: 1, r: 3 }],
+        mirrors: [{ c: 3, r: 1, angle: 0 }]
+      },
+      {
+        title: `مرحله ۲: گذر از موانع`,
+        source: { c: 0, r: 0, dx: 1, dy: 0 },
+        target: { c: 1, r: 2 },
+        obstacles: [{ c: 4, r: 0 }, { c: 1, r: 1 }, { c: 2, r: 1 }, { c: 4, r: 2 }],
+        mirrors: [
+          { c: 3, r: 0, angle: 90 },
+          { c: 3, r: 2, angle: 0 }
+        ]
+      },
+      {
+        title: `مرحله ۳: مأموریت کارآگاه بزرگ`,
+        source: { c: 0, r: 2, dx: 1, dy: 0 },
+        target: { c: 4, r: 3 },
+        obstacles: [{ c: 2, r: 2 }, { c: 2, r: 1 }, { c: 3, r: 2 }, { c: 0, r: 0 }],
+        mirrors: [
+          { c: 1, r: 2, angle: 0 },
+          { c: 1, r: 0, angle: 90 },
+          { c: 4, r: 0, angle: 45 }
+        ]
+      }
+    ];
+
+    let appState = {
+      currentPage: 0,
+      visitedPages: [0],
+      detectiveName: ``,
+      sunTime: 12,
+      shadowMaterial: `opaque`,
+      vision: { torch: true, blocker: false, eyeOpen: true },
+      mirrorType: `flat`,
+      labQuizzes: {}, // shadow1, shadow2, vision1, vision2, case1..case6
+      mirrorMatches: { m1: false, m2: false, m3: false },
+      mirrorMatchValues: { m1: ``, m2: ``, m3: `` },
+      puzzleLevel: 0,
+      puzzleSolved: [false, false, false],
+      puzzleMirrorAngles: PUZZLE_LEVELS.map(function(lvl) {
+        return lvl.mirrors.map(function(m) { return m.angle; });
+      })
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors safely
+      }
+    }
+
+    function calculateScore() {
+      let score = 0;
+      const quizKeys = [`shadow1`, `shadow2`, `vision1`, `vision2`, `case1`, `case2`, `case3`, `case4`, `case5`, `case6`];
+      quizKeys.forEach(function(k) {
+        if (appState.labQuizzes[k] && appState.labQuizzes[k].correct) {
+          score += 1;
+        }
+      });
+      if (appState.mirrorMatches.m1 && appState.mirrorMatches.m2 && appState.mirrorMatches.m3) {
+        score += 1;
+      }
+      appState.puzzleSolved.forEach(function(solved) {
+        if (solved) score += 1;
+      });
+      return score;
+    }
+
+    function updateScoreDisplay() {
+      const score = calculateScore();
+      const scoreEl = document.getElementById(`total-score-num`);
+      const maxEl = document.getElementById(`max-score-num`);
+      if (scoreEl) scoreEl.textContent = toFa(score);
+      if (maxEl) maxEl.textContent = toFa(MAX_SCORE);
+
+      const certScore = document.getElementById(`cert-score-val`);
+      const certRank = document.getElementById(`cert-rank-val`);
+      const certPuzzles = document.getElementById(`cert-puzzles-val`);
+      const certName = document.getElementById(`cert-student-name`);
+
+      if (certScore) certScore.textContent = toFa(score) + ` از ` + toFa(MAX_SCORE);
+      if (certName) {
+        certName.textContent = appState.detectiveName.trim() ? appState.detectiveName.trim() : `کارآگاه نوری`;
+      }
+      const pCount = appState.puzzleSolved.filter(Boolean).length;
+      if (certPuzzles) certPuzzles.textContent = toFa(pCount) + ` از ۳ مرحله`;
+
+      if (certRank) {
+        if (score >= 12) certRank.textContent = `استاد بزرگ نور و آینه‌ها`;
+        else if (score >= 7) certRank.textContent = `کارآگاه کاوشگر پیشرفته`;
+        else certRank.textContent = `کارآگاه نوری تازه‌کار`;
+      }
+    }
+
+    function goToPage(index) {
+      if (index < 0 || index >= TOTAL_PAGES) return;
+      appState.currentPage = index;
+      if (appState.visitedPages.indexOf(index) === -1) {
+        appState.visitedPages.push(index);
+      }
+
+      const panels = document.querySelectorAll(`.page-panel`);
+      panels.forEach(function(p, i) {
+        if (i === index) p.classList.add(`is-visible`);
+        else p.classList.remove(`is-visible`);
+      });
+
+      const pills = document.querySelectorAll(`.step-pill`);
+      pills.forEach(function(pill, i) {
+        pill.classList.remove(`is-active`, `is-done`);
+        if (i === index) pill.classList.add(`is-active`);
+        else if (appState.visitedPages.indexOf(i) !== -1) pill.classList.add(`is-done`);
+      });
+
+      const prevBtn = document.getElementById(`btn-prev-page`);
+      const nextBtn = document.getElementById(`btn-next-page`);
+      const indText = document.getElementById(`page-indicator-text`);
+
+      if (prevBtn) prevBtn.disabled = (index === 0);
+      if (nextBtn) {
+        nextBtn.disabled = (index === TOTAL_PAGES - 1);
+        const span = nextBtn.querySelector(`span`);
+        if (span) {
+          span.textContent = (index === TOTAL_PAGES - 2) ? `مشاهده کارنامه و شناسنامه` : `ادامه به مرحله بعد`;
+        }
+      }
+      if (indText) indText.textContent = `صفحه ` + toFa(index + 1) + ` از ` + toFa(TOTAL_PAGES);
+
+      updateScoreDisplay();
+      persistState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function nextPage() {
+      goToPage(appState.currentPage + 1);
+    }
+
+    function prevPage() {
+      goToPage(appState.currentPage - 1);
+    }
+
+    function saveDetectiveName(val) {
+      appState.detectiveName = val;
+      updateScoreDisplay();
+      persistState();
+    }
+
+    /* Lab 1: Shadow Simulator */
+    function setSunTime(t) {
+      const slider = document.getElementById(`sun-time-slider`);
+      if (slider) slider.value = t;
+      updateShadowLab(t);
+    }
+
+    function updateShadowLab(val) {
+      const time = parseFloat(val);
+      appState.sunTime = time;
+
+      // Highlight matching preset chip
+      const parentPage = document.getElementById(`page-1`);
+      if (parentPage) {
+        const chips = parentPage.querySelectorAll(`[data-suntime]`);
+        chips.forEach(function(c) {
+          const presetVal = parseFloat(c.getAttribute(`data-suntime`));
+          c.classList.toggle(`is-active`, Math.abs(presetVal - time) < 0.01);
+        });
+      }
+
+      // Normalize 7..17 -> 0..1 (East on Right x=540 -> West on Left x=60)
+      const p = (time - 7) / 10;
+      const sunX = 540 - p * 480;
+      // Parabolic arc: peak at p=0.5 (y=42), ends at y=205
+      const sunY = 42 + 4 * 163 * Math.pow(p - 0.5, 2);
+
+      const sunGroup = document.getElementById(`sun-group`);
+      if (sunGroup) sunGroup.setAttribute(`transform`, `translate(` + sunX.toFixed(1) + `, ` + sunY.toFixed(1) + `)`);
+
+      // Sky color tone
+      const skyBg = document.getElementById(`sky-bg`);
+      if (skyBg) {
+        if (time <= 8.5) skyBg.setAttribute(`fill`, `var(--sky-morning)`);
+        else if (time >= 15.5) skyBg.setAttribute(`fill`, `var(--sky-evening)`);
+        else skyBg.setAttribute(`fill`, `var(--sky-noon)`);
+      }
+
+      // Shadow calculation relative to object center (300, 245), top at y=145 (height 100)
+      const dx = 300 - sunX;
+      const dy = 245 - sunY;
+      // Tip of shadow on ground (skewed downward visually on ground plane y=245..275)
+      const ratio = dx / Math.max(dy, 40);
+      const shadowTipX = 300 + ratio * 155;
+      const shadowEndY = 262 + Math.min(Math.abs(ratio) * 8, 16);
+
+      const poly = document.getElementById(`cast-shadow-poly`);
+      if (poly) {
+        if (appState.shadowMaterial === `transparent`) {
+          poly.setAttribute(`opacity`, `0.06`);
+        } else if (appState.shadowMaterial === `translucent`) {
+          poly.setAttribute(`opacity`, `0.26`);
+        } else {
+          poly.setAttribute(`opacity`, `0.62`);
+        }
+        const pts = `290,245 310,245 ` + (shadowTipX + 14).toFixed(1) + `,` + shadowEndY.toFixed(1) + ` ` + (shadowTipX - 14).toFixed(1) + `,` + shadowEndY.toFixed(1);
+        poly.setAttribute(`points`, pts);
+      }
+
+      const rayTop = document.getElementById(`shadow-ray-top`);
+      const rayMid = document.getElementById(`shadow-ray-mid`);
+      if (rayTop) {
+        rayTop.setAttribute(`x1`, sunX.toFixed(1));
+        rayTop.setAttribute(`y1`, sunY.toFixed(1));
+        rayTop.setAttribute(`x2`, shadowTipX.toFixed(1));
+        rayTop.setAttribute(`y2`, shadowEndY.toFixed(1));
+      }
+      if (rayMid) {
+        rayMid.setAttribute(`x1`, sunX.toFixed(1));
+        rayMid.setAttribute(`y1`, sunY.toFixed(1));
+        rayMid.setAttribute(`x2`, `300`);
+        rayMid.setAttribute(`y2`, `165`);
+      }
+
+      // Update readouts
+      const hrs = Math.floor(time);
+      const mins = (time % 1 === 0.5) ? `۳۰` : `۰۰`;
+      const timeEl = document.getElementById(`readout-time`);
+      if (timeEl) timeEl.textContent = toFa(hrs) + `:` + mins;
+
+      const absDist = Math.abs(shadowTipX - 300);
+      const lenEl = document.getElementById(`readout-length`);
+      if (lenEl) {
+        if (appState.shadowMaterial === `transparent`) lenEl.textContent = `تقریباً بی‌سایه`;
+        else if (absDist < 28) lenEl.textContent = `خیلی کوتاه`;
+        else if (absDist < 95) lenEl.textContent = `متوسط`;
+        else lenEl.textContent = `بلند و کشیده`;
+      }
+
+      const dirEl = document.getElementById(`readout-dir`);
+      if (dirEl) {
+        if (absDist < 20) dirEl.textContent = `زیر درخت`;
+        else if (shadowTipX < 300) dirEl.textContent = `به سمت غرب (چپ)`;
+        else dirEl.textContent = `به سمت شرق (راست)`;
+      }
+      persistState();
+    }
+
+    function setShadowMaterial(mat) {
+      appState.shadowMaterial = mat;
+      const ids = [`opaque`, `translucent`, `transparent`];
+      ids.forEach(function(id) {
+        const btn = document.getElementById(`mat-` + id);
+        const obj = document.getElementById(`shadow-object-` + id);
+        if (btn) {
+          if (id === mat) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+        if (obj) {
+          obj.style.display = (id === mat) ? `block` : `none`;
+        }
+      });
+      const hint = document.getElementById(`shadow-hint`);
+      if (hint) {
+        if (mat === `opaque`) hint.textContent = `جسم کدر اجازه عبور نور را نمی‌دهد؛ پس سایه‌ای تیره و واضح پشت آن تشکیل می‌شود.`;
+        else if (mat === `translucent`) hint.textContent = `جسم نیمه‌شفاف بخشی از نور را عبور می‌دهد؛ پس سایه‌اش کمرنگ‌تر است.`;
+        else hint.textContent = `جسم شفاف تقریباً تمام نور را عبور می‌دهد؛ پس سایه‌ی تیره‌ای تشکیل نمی‌شود.`;
+      }
+      updateShadowLab(appState.sunTime);
+    }
+
+    /* Lab 2: Dark Room Vision Simulator */
+    function setVisionState(key, val) {
+      appState.vision[key] = val;
+      renderVisionLab();
+      persistState();
+    }
+
+    function renderVisionLab() {
+      const v = appState.vision;
+      const btnTorchOn = document.getElementById(`btn-torch-on`);
+      const btnTorchOff = document.getElementById(`btn-torch-off`);
+      const btnBlockOn = document.getElementById(`btn-block-on`);
+      const btnBlockOff = document.getElementById(`btn-block-off`);
+      const btnEyeOpen = document.getElementById(`btn-eye-open`);
+      const btnEyeClosed = document.getElementById(`btn-eye-closed`);
+
+      if (btnTorchOn) btnTorchOn.classList.toggle(`is-active`, v.torch);
+      if (btnTorchOff) btnTorchOff.classList.toggle(`is-active`, !v.torch);
+      if (btnBlockOn) btnBlockOn.classList.toggle(`is-active`, v.blocker);
+      if (btnBlockOff) btnBlockOff.classList.toggle(`is-active`, !v.blocker);
+      if (btnEyeOpen) btnEyeOpen.classList.toggle(`is-active`, v.eyeOpen);
+      if (btnEyeClosed) btnEyeClosed.classList.toggle(`is-active`, !v.eyeOpen);
+
+      const ambient = document.getElementById(`room-ambient`);
+      const beamIn = document.getElementById(`vision-beam-in`);
+      const beamOut = document.getElementById(`vision-beam-out`);
+      const blocker = document.getElementById(`vision-blocker`);
+      const eyelid = document.getElementById(`eye-eyelid`);
+      const book = document.getElementById(`target-book`);
+      const statusTxt = document.getElementById(`vision-status-text`);
+      const expTxt = document.getElementById(`vision-explanation`);
+
+      if (ambient) ambient.style.display = v.torch ? `block` : `none`;
+      if (beamIn) beamIn.style.display = v.torch ? `block` : `none`;
+      if (blocker) blocker.style.display = v.blocker ? `block` : `none`;
+      if (eyelid) eyelid.style.display = v.eyeOpen ? `none` : `block`;
+      if (book) book.setAttribute(`opacity`, v.torch ? `1` : `0.25`);
+
+      if (beamOut) {
+        if (!v.torch) {
+          beamOut.style.display = `none`;
+        } else if (v.blocker) {
+          beamOut.style.display = `block`;
+          beamOut.setAttribute(`x2`, `372`);
+          beamOut.setAttribute(`y2`, `157`);
+        } else {
+          beamOut.style.display = `block`;
+          beamOut.setAttribute(`x2`, `462`);
+          beamOut.setAttribute(`y2`, `100`);
+        }
+      }
+
+      const canSee = v.torch && !v.blocker && v.eyeOpen;
+      if (statusTxt) {
+        if (canSee) statusTxt.textContent = `چشم کتاب را به وضوح می‌بیند!`;
+        else if (!v.torch) statusTxt.textContent = `تاریک مطلق! کتاب دیده نمی‌شود.`;
+        else if (v.blocker) statusTxt.textContent = `مانع جلوی نور بازتابیده را گرفت!`;
+        else statusTxt.textContent = `چشم بسته است و نوری وارد آن نمی‌شود!`;
+      }
+      if (expTxt) {
+        if (canSee) {
+          expTxt.textContent = `نور از چراغ‌قوه به کتاب می‌تابد و پس از بازتاب از روی کتاب به چشم ما می‌رسد؛ به همین دلیل کتاب دیده می‌شود.`;
+        } else if (!v.torch) {
+          expTxt.textContent = `چون چشمه نور خاموش است، نوری به کتاب نمی‌تابد که به چشم ما بازگردد؛ پس چشم هیچ‌چیز نمی‌بیند!`;
+        } else if (v.blocker) {
+          expTxt.textContent = `چراغ‌قوه روشن است و نور به کتاب می‌تابد، اما مقوای کدر جلوی رسیدنِ نورِ بازتابیده به چشم را گرفته است!`;
+        } else {
+          expTxt.textContent = `نور بازتابیده تا پلک می‌آید، اما چون چشم بسته است نور به داخل چشم نمی‌رسد.`;
+        }
+      }
+    }
+
+    /* Lab 3: Mirrors Bench */
+    function selectMirrorType(type) {
+      appState.mirrorType = type;
+      const data = MIRROR_DATA[type];
+      if (!data) return;
+
+      [`flat`, `convex`, `concave`].forEach(function(t) {
+        const btn = document.getElementById(`mirror-tab-` + t);
+        if (btn) btn.classList.toggle(`is-active`, t === type);
+      });
+
+      const titleEl = document.getElementById(`mirror-info-title`);
+      const descEl = document.getElementById(`mirror-info-desc`);
+      const useEl = document.getElementById(`mirror-info-use`);
+      const sizeEl = document.getElementById(`mirror-size-val`);
+      const fovEl = document.getElementById(`mirror-fov-val`);
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (useEl) useEl.textContent = data.use;
+      if (sizeEl) sizeEl.textContent = data.size;
+      if (fovEl) fovEl.textContent = data.fov;
+
+      const glassPath = document.getElementById(`mirror-glass-path`);
+      const backPath = document.getElementById(`mirror-back-path`);
+      const preview = document.getElementById(`mirror-image-preview`);
+      const raysGroup = document.getElementById(`mirror-reflected-rays`);
+
+      if (glassPath) glassPath.setAttribute(`d`, data.glassPath);
+      if (backPath) backPath.setAttribute(`d`, data.backPath);
+      if (preview) preview.setAttribute(`transform`, data.previewTransform);
+      if (raysGroup) {
+        const lines = raysGroup.querySelectorAll(`line`);
+        data.rays.forEach(function(coords, idx) {
+          if (lines[idx]) {
+            lines[idx].setAttribute(`x1`, coords[0]);
+            lines[idx].setAttribute(`y1`, coords[1]);
+            lines[idx].setAttribute(`x2`, coords[2]);
+            lines[idx].setAttribute(`y2`, coords[3]);
+          }
+        });
+      }
+      persistState();
+    }
+
+    function checkMirrorMatch(num, val) {
+      appState.mirrorMatchValues[`m` + num] = val;
+      const expected = { 1: `concave`, 2: `convex`, 3: `flat` };
+      appState.mirrorMatches[`m` + num] = (val === expected[num]);
+
+      const fb = document.getElementById(`fb-mirror-match`);
+      if (fb) {
+        const allChosen = appState.mirrorMatchValues.m1 && appState.mirrorMatchValues.m2 && appState.mirrorMatchValues.m3;
+        const allCorrect = appState.mirrorMatches.m1 && appState.mirrorMatches.m2 && appState.mirrorMatches.m3;
+        fb.classList.add(`is-visible`);
+        if (allCorrect) {
+          fb.classList.remove(`is-wrong`);
+          fb.classList.add(`is-correct`);
+          fb.innerHTML = `<span>آفرین! هر سه کاربرد آینه را کاملاً درست پیدا کردی و ۱ امتیاز کارآگاهی گرفتی.</span>`;
+        } else if (val && val !== expected[num]) {
+          fb.classList.remove(`is-correct`);
+          fb.classList.add(`is-wrong`);
+          fb.innerHTML = `<span>دقت کن کارآگاه! ویژگی بزرگ‌نمایی (فرورفته)، دید وسیع (برآمده) و هم‌اندازه (تخت) را در شبیه‌ساز بالا دوباره امتحان کن.</span>`;
+        } else if (allChosen) {
+          fb.classList.remove(`is-correct`);
+          fb.classList.add(`is-wrong`);
+          fb.innerHTML = `<span>یکی از انتخاب‌ها نیاز به بررسی دوباره دارد. به کاربرد هر آینه دقت کن!</span>`;
+        } else {
+          fb.classList.remove(`is-wrong`);
+          fb.classList.add(`is-correct`);
+          fb.innerHTML = `<span>این مورد درست است! بقیه‌ی موارد را هم انتخاب کن.</span>`;
+        }
+      }
+      updateScoreDisplay();
+      persistState();
+    }
+
+    /* Lab Quizzes & Detective Cases */
+    const LAB_QUIZ_META = {
+      shadow1: {
+        answer: `obs`,
+        ok: `آفرین! کوتاه‌تر بودن سایه‌ی ظهر نسبت به صبح چیزی است که با چشم می‌بینیم؛ پس یک «مشاهده» است.`,
+        err: `دقت کن! در این جمله هیچ دلیلی نیامده؛ فقط مقایسه قد سایه‌ای است که با چشم دیده شده. پس «مشاهده» است.`
+      },
+      shadow2: {
+        answer: `inf`,
+        ok: `درست گفتی! توضیح دادنِ علتِ علمی کوتاه شدن سایه یک «استنباط» است.`,
+        err: `این جمله دلیل علمی پدیده را با کلمه‌ی «چون» توضیح می‌دهد، پس «استنباط» است!`
+      },
+      vision1: {
+        answer: `obs`,
+        ok: `کاملاً درست است! دیده نشدن کتاب پشت مقوا یک داده‌ی مستقیم چشمی، یعنی «مشاهده» است.`,
+        err: `ما با چشم می‌بینیم که کتاب ناپدید شد؛ پس این جمله یک «مشاهده» است.`
+      },
+      vision2: {
+        answer: `inf`,
+        ok: `آفرین کارآگاه! قانون بازتاب نور برای دیدن اجسام، نتیجه‌گیری منطقی یا «استنباط» از آزمایش است.`,
+        err: `پرتوهای نامرئی بازتاب را مستقیم نمی‌بینیم، بلکه از آزمایش نتیجه می‌گیریم که نور باید به چشم برسد؛ پس «استنباط» است.`
+      }
+    };
+
+    function answerLabQuiz(key, chosen, btnEl) {
+      let meta = LAB_QUIZ_META[key];
+      if (!meta) {
+        const found = DETECTIVE_CASES.find(function(c) { return c.id === key; });
+        if (found) {
+          meta = { answer: found.answer, ok: found.reason, err: found.reason };
+        }
+      }
+      if (!meta) return;
+
+      const isCorrect = (chosen === meta.answer);
+      appState.labQuizzes[key] = { chosen: chosen, correct: isCorrect };
+
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll(`button`);
+        siblings.forEach(function(b) { b.classList.remove(`is-selected`); });
+        btnEl.classList.add(`is-selected`);
+      }
+
+      const fb = document.getElementById(`fb-` + key);
+      if (fb) {
+        fb.classList.add(`is-visible`);
+        fb.classList.toggle(`is-correct`, isCorrect);
+        fb.classList.toggle(`is-wrong`, !isCorrect);
+        fb.innerHTML = `<span>` + (isCorrect ? meta.ok : `دوباره فکر کن! ` + meta.err) + `</span>`;
+      }
+
+      updateScoreDisplay();
+      persistState();
+    }
+
+    function renderDetectiveCases() {
+      const container = document.getElementById(`detective-cases-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      DETECTIVE_CASES.forEach(function(item, idx) {
+        const saved = appState.labQuizzes[item.id];
+        const card = document.createElement(`div`);
+        card.className = `quiz-item`;
+        card.innerHTML =
+          `<span class="badge">گزارش کارآگاهی ` + toFa(idx + 1) + `</span>` +
+          `<p class="quiz-statement">«` + item.text + `»</p>` +
+          `<div class="quiz-actions">` +
+            `<button type="button" class="btn btn-obs ` + (saved && saved.chosen === `obs` ? `is-selected` : ``) + `" onclick="answerLabQuiz('` + item.id + `', 'obs', this)">مشاهده است</button>` +
+            `<button type="button" class="btn btn-inf ` + (saved && saved.chosen === `inf` ? `is-selected` : ``) + `" onclick="answerLabQuiz('` + item.id + `', 'inf', this)">استنباط است</button>` +
+          `</div>` +
+          `<div class="feedback-box ` + (saved ? `is-visible ` + (saved.correct ? `is-correct` : `is-wrong`) : ``) + `" id="fb-` + item.id + `" aria-live="polite">` +
+            (saved ? `<span>` + (saved.correct ? item.reason : `دوباره فکر کن! ` + item.reason) + `</span>` : ``) +
+          `</div>`;
+        container.appendChild(card);
+      });
+    }
+
+    /* Page 6: Raytracing Mirror Puzzle */
+    function loadPuzzleLevel(idx) {
+      appState.puzzleLevel = idx;
+      [0, 1, 2].forEach(function(i) {
+        const btn = document.getElementById(`puz-lvl-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      });
+      renderPuzzleBoard();
+      persistState();
+    }
+
+    function resetCurrentPuzzle() {
+      const idx = appState.puzzleLevel;
+      appState.puzzleMirrorAngles[idx] = PUZZLE_LEVELS[idx].mirrors.map(function(m) { return m.angle; });
+      renderPuzzleBoard();
+      persistState();
+    }
+
+    function handleMirrorKey(evt, mIdx) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        rotatePuzzleMirror(mIdx);
+      }
+    }
+
+    function rotatePuzzleMirror(mIdx) {
+      const lvlIdx = appState.puzzleLevel;
+      const cur = appState.puzzleMirrorAngles[lvlIdx][mIdx];
+      const nextAngle = (cur + 45) % 180;
+      appState.puzzleMirrorAngles[lvlIdx][mIdx] = nextAngle;
+      renderPuzzleBoard();
+      persistState();
+    }
+
+    function renderPuzzleBoard() {
+      const svg = document.getElementById(`puzzle-svg`);
+      if (!svg) return;
+      const lvlIdx = appState.puzzleLevel;
+      const lvl = PUZZLE_LEVELS[lvlIdx];
+      const angles = appState.puzzleMirrorAngles[lvlIdx];
+
+      const cellX = function(c) { return 100 + c * 100; };
+      const cellY = function(r) { return 70 + r * 100; };
+
+      // Trace light ray
+      let points = [];
+      let cx = lvl.source.c;
+      let cy = lvl.source.r;
+      let dx = lvl.source.dx;
+      let dy = lvl.source.dy;
+      points.push([cellX(cx), cellY(cy)]);
+
+      let hitTarget = false;
+      for (let step = 0; step < 25; step++) {
+        cx += dx;
+        cy += dy;
+        if (cx < 0 || cx > 4 || cy < 0 || cy > 3) {
+          points.push([cellX(cx - dx) + dx * 45, cellY(cy - dy) + dy * 45]);
+          break;
+        }
+        points.push([cellX(cx), cellY(cy)]);
+
+        if (cx === lvl.target.c && cy === lvl.target.r) {
+          hitTarget = true;
+          break;
+        }
+        const isObs = lvl.obstacles.some(function(o) { return o.c === cx && o.r === cy; });
+        if (isObs) break;
+
+        let mirrorIdx = -1;
+        lvl.mirrors.forEach(function(m, i) {
+          if (m.c === cx && m.r === cy) mirrorIdx = i;
+        });
+
+        if (mirrorIdx !== -1) {
+          const ang = angles[mirrorIdx];
+          if (ang === 45) {
+            // '/' mirror: (1,0)->(0,-1), (-1,0)->(0,1), (0,1)->(-1,0), (0,-1)->(1,0)
+            const ndx = -dy;
+            const ndy = -dx;
+            dx = ndx;
+            dy = ndy;
+          } else if (ang === 135) {
+            // '\' mirror: (1,0)->(0,1), (-1,0)->(0,-1), (0,1)->(1,0), (0,-1)->(-1,0)
+            const ndx = dy;
+            const ndy = dx;
+            dx = ndx;
+            dy = ndy;
+          } else if (ang === 0) {
+            // Horizontal '—' mirror: reflects vertical, stops horizontal
+            if (dy !== 0) { dy = -dy; }
+            else { break; }
+          } else if (ang === 90) {
+            // Vertical '|' mirror: reflects horizontal, stops vertical
+            if (dx !== 0) { dx = -dx; }
+            else { break; }
+          }
+        }
+      }
+
+      if (hitTarget && !appState.puzzleSolved[lvlIdx]) {
+        appState.puzzleSolved[lvlIdx] = true;
+        updateScoreDisplay();
+      }
+
+      let html = `<rect x="0" y="0" width="600" height="440" fill="var(--surface-dark-lab)" />`;
+      // Grid cells
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 5; c++) {
+          html += `<rect x="` + (cellX(c) - 44) + `" y="` + (cellY(r) - 44) + `" width="88" height="88" rx="16" fill="var(--surface-dark-lab-panel)" stroke="var(--secondary)" stroke-width="1.5" opacity="0.7" />`;
+        }
+      }
+
+      // Obstacles
+      lvl.obstacles.forEach(function(o) {
+        const ox = cellX(o.c);
+        const oy = cellY(o.r);
+        html += `<rect x="` + (ox - 28) + `" y="` + (oy - 28) + `" width="56" height="56" rx="10" fill="var(--secondary)" stroke="var(--outline-variant)" stroke-width="2" />`;
+        html += `<text x="` + ox + `" y="` + (oy + 5) + `" text-anchor="middle" class="svg-text-light" font-size="12">مانع</text>`;
+      });
+
+      // Light Path
+      const polyPts = points.map(function(pt) { return pt[0] + `,` + pt[1]; }).join(` `);
+      html += `<polyline points="` + polyPts + `" fill="none" stroke="var(--sun-glow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />`;
+      html += `<polyline points="` + polyPts + `" fill="none" stroke="var(--primary-container)" stroke-width="3.5" stroke-dasharray="10 6" stroke-linecap="round" stroke-linejoin="round" />`;
+
+      // Source
+      const sx = cellX(lvl.source.c);
+      const sy = cellY(lvl.source.r);
+      html += `<circle cx="` + sx + `" cy="` + sy + `" r="24" fill="var(--tertiary)" />`;
+      html += `<circle cx="` + sx + `" cy="` + sy + `" r="13" fill="var(--sun-core)" />`;
+      html += `<text x="` + sx + `" y="` + (sy + 38) + `" text-anchor="middle" class="svg-text-light" font-size="12">فانوس</text>`;
+
+      // Target Gem
+      const tx = cellX(lvl.target.c);
+      const ty = cellY(lvl.target.r);
+      const gemFill = hitTarget ? `var(--sun-glow)` : `var(--data-4)`;
+      html += `<polygon points="` + tx + `,` + (ty - 24) + ` ` + (tx + 22) + `,` + ty + ` ` + tx + `,` + (ty + 24) + ` ` + (tx - 22) + `,` + ty + `" fill="` + gemFill + `" stroke="var(--surface-container-low)" stroke-width="3" />`;
+      html += `<text x="` + tx + `" y="` + (ty + 38) + `" text-anchor="middle" class="svg-text-light" font-size="12">هدف</text>`;
+
+      // Clickable Mirrors
+      lvl.mirrors.forEach(function(m, i) {
+        const mx = cellX(m.c);
+        const my = cellY(m.r);
+        const ang = angles[i];
+        // Map angle to visual SVG rotation: 0->horiz, 45->'/', 90->vert, 135->'\'
+        const rotMap = { 0: 0, 45: -45, 90: 90, 135: 45 };
+        const visRot = rotMap[ang] || 0;
+        html += `<g class="puzzle-mirror-hit" onclick="rotatePuzzleMirror(` + i + `)" onkeydown="handleMirrorKey(event, ` + i + `)" role="button" tabindex="0" aria-label="چرخاندن آینه ` + toFa(i + 1) + `">`;
+        html += `<rect x="` + (mx - 36) + `" y="` + (my - 36) + `" width="72" height="72" rx="16" fill="var(--surface-container)" opacity="0.18" stroke="var(--primary-container)" stroke-width="2" />`;
+        html += `<g transform="translate(` + mx + `, ` + my + `) rotate(` + visRot + `)">`;
+        html += `<rect x="-30" y="-6" width="60" height="12" rx="6" fill="var(--mirror-glass)" stroke="var(--surface-container-low)" stroke-width="2" />`;
+        html += `</g>`;
+        html += `<text x="` + mx + `" y="` + (my + 36) + `" text-anchor="middle" class="svg-text-light" font-size="11">کلیک برای چرخش</text>`;
+        html += `</g>`;
+      });
+
+      svg.innerHTML = html;
+
+      const fb = document.getElementById(`fb-puzzle`);
+      if (fb) {
+        fb.classList.add(`is-visible`);
+        if (hitTarget) {
+          fb.classList.remove(`is-wrong`);
+          fb.classList.add(`is-correct`);
+          fb.innerHTML = `<span>درخشان بود کارآگاه! پرتو نور دقیقاً به الماس رسید و امتیاز این مرحله ثبت شد.</span>`;
+        } else {
+          fb.classList.remove(`is-correct`);
+          fb.classList.add(`is-wrong`);
+          fb.innerHTML = `<span>روی آینه‌های تخت کلیک کن تا زاویه‌شان بچرخد و نور طلایی به الماس برسد.</span>`;
+        }
+      }
+    }
+
+    /* Export & Reset */
+    function downloadReportCard() {
+      const name = appState.detectiveName.trim() ? appState.detectiveName.trim() : `کارآگاه نوری`;
+      const score = calculateScore();
+      const reportText =
+        `کارنامه آزمایشگاه بازتاب نور و آینه‌ها (کارآگاه نوری)\n` +
+        `====================================================\n` +
+        `نام دانش‌آموز: ` + name + `\n` +
+        `امتیاز نهایی: ` + toFa(score) + ` از ` + toFa(MAX_SCORE) + `\n` +
+        `تعداد معماهای حل‌شده پرتو نور: ` + toFa(appState.puzzleSolved.filter(Boolean).length) + ` از ۳\n` +
+        `----------------------------------------------------\n` +
+        `طراح محتوا: یاسمن معدنی‌پور\n` +
+        `اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا\n`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `light-detective-report.txt`
+        });
+      }
+      const fbReport = document.getElementById(`fb-report`);
+      if (fbReport) {
+        fbReport.classList.add(`is-visible`, `is-correct`);
+        fbReport.innerHTML = `<span>کارنامه‌ی کارآگاهی تو آماده و ذخیره شد!</span>`;
+      }
+    }
+
+    function handleResetGame(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `برای تایید دوباره کلیک کن`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `شروع دوباره از ابتدا`;
+
+      appState = {
+        currentPage: 0,
+        visitedPages: [0],
+        detectiveName: ``,
+        sunTime: 12,
+        shadowMaterial: `opaque`,
+        vision: { torch: true, blocker: false, eyeOpen: true },
+        mirrorType: `flat`,
+        labQuizzes: {},
+        mirrorMatches: { m1: false, m2: false, m3: false },
+        mirrorMatchValues: { m1: ``, m2: ``, m3: `` },
+        puzzleLevel: 0,
+        puzzleSolved: [false, false, false],
+        puzzleMirrorAngles: PUZZLE_LEVELS.map(function(lvl) {
+          return lvl.mirrors.map(function(m) { return m.angle; });
+        })
+      };
+
+      const nameInput = document.getElementById(`detective-name-input`);
+      if (nameInput) nameInput.value = ``;
+      [`1`, `2`, `3`].forEach(function(n) {
+        const sel = document.getElementById(`match-m` + n);
+        if (sel) sel.value = ``;
+      });
+      document.querySelectorAll(`.feedback-box`).forEach(function(fb) {
+        fb.classList.remove(`is-visible`, `is-correct`, `is-wrong`);
+        fb.innerHTML = ``;
+      });
+      document.querySelectorAll(`.btn-obs, .btn-inf`).forEach(function(b) {
+        b.classList.remove(`is-selected`);
+      });
+
+      setShadowMaterial(`opaque`);
+      setSunTime(12);
+      renderVisionLab();
+      selectMirrorType(`flat`);
+      renderDetectiveCases();
+      loadPuzzleLevel(0);
+      goToPage(0);
+      persistState();
+    }
+
+    function restoreAllViews() {
+      const nameInput = document.getElementById(`detective-name-input`);
+      if (nameInput) nameInput.value = appState.detectiveName || ``;
+
+      setShadowMaterial(appState.shadowMaterial || `opaque`);
+      setSunTime(appState.sunTime || 12);
+      renderVisionLab();
+      selectMirrorType(appState.mirrorType || `flat`);
+
+      // Restore lab quizzes
+      Object.keys(appState.labQuizzes || {}).forEach(function(key) {
+        const saved = appState.labQuizzes[key];
+        const fb = document.getElementById(`fb-` + key);
+        const meta = LAB_QUIZ_META[key];
+        if (fb && meta && saved) {
+          fb.classList.add(`is-visible`);
+          fb.classList.toggle(`is-correct`, saved.correct);
+          fb.classList.toggle(`is-wrong`, !saved.correct);
+          fb.innerHTML = `<span>` + (saved.correct ? meta.ok : `دوباره فکر کن! ` + meta.err) + `</span>`;
+          const card = fb.parentElement;
+          if (card) {
+            const btnObs = card.querySelector(`.btn-obs`);
+            const btnInf = card.querySelector(`.btn-inf`);
+            if (btnObs) btnObs.classList.toggle(`is-selected`, saved.chosen === `obs`);
+            if (btnInf) btnInf.classList.toggle(`is-selected`, saved.chosen === `inf`);
+          }
+        }
+      });
+
+      // Restore mirror match dropdowns
+      [`1`, `2`, `3`].forEach(function(n) {
+        const sel = document.getElementById(`match-m` + n);
+        if (sel && appState.mirrorMatchValues) {
+          sel.value = appState.mirrorMatchValues[`m` + n] || ``;
+        }
+      });
+      if (appState.mirrorMatchValues && (appState.mirrorMatchValues.m1 || appState.mirrorMatchValues.m2 || appState.mirrorMatchValues.m3)) {
+        const firstNonEmpty = [`1`, `2`, `3`].find(function(n) { return appState.mirrorMatchValues[`m` + n]; });
+        if (firstNonEmpty) checkMirrorMatch(Number(firstNonEmpty), appState.mirrorMatchValues[`m` + firstNonEmpty]);
+      }
+
+      renderDetectiveCases();
+      loadPuzzleLevel(appState.puzzleLevel || 0);
+      goToPage(appState.currentPage || 0);
+    }
+
+    async function initApp() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+      } catch (e) {
+        // Ignore icon errors
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with default state
+      }
+
+      restoreAllViews();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore ready error
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
